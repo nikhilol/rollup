@@ -1,0 +1,23 @@
+# Next.js
+.next/
+out/
+node_modules/
+
+# Build
+build/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Your life data — don't commit this
+data/nodes.json
+data/app.db*
+
+# OS
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

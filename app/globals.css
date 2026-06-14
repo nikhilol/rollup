@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* React Flow dark theme overrides */
+.react-flow__controls button {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-line) !important;
+  color: var(--color-fg) !important;
+}
+.react-flow__controls button:hover {
+  background-color: var(--color-card) !important;
+}
+.react-flow__controls button svg {
+  fill: var(--color-fg) !important;
+}
+.react-flow__edge-path {
+  stroke: var(--color-line);
+}
+.react-flow__edge.animated path {
+  animation-direction: reverse;
+}
+.react-flow__minimap-mask {
+  fill: rgba(0, 0, 0, 0.5);
+}
+
+@theme {
+  --color-canvas:  #0A0A0A;
+  --color-surface: #161616;
+  --color-card:    #262626;
+  --color-line:    #3e3f4a;
+  --color-fg:      #e6edf3;
+  --color-muted:   #8b8d9e;
+  --color-subtle:  #6e6f7e;
+  --color-accent:  #00C0E8;
+  --color-go:      #34C759;
+  --color-warn:    #FFCC00;
+  --color-stop:    #FF383C;
+  --color-done:    #FFCC00;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ghost-node {
+  transition: background 0.15s;
+}
+.ghost-node:hover {
+  background: color-mix(in srgb, var(--color-accent) 8%, var(--color-canvas)) !important;
+}
+
+@keyframes ghost-shimmer {
+  0%   { opacity: var(--ghost-base-opacity); }
+  50%  { opacity: calc(var(--ghost-base-opacity) * 1.9); }
+  100% { opacity: var(--ghost-base-opacity); }
+}
+
+.ghost-shimmer {
+  animation: ghost-shimmer 1.1s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
